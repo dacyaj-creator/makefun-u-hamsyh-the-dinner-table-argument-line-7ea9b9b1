@@ -17,5 +17,11 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const ENTRY =
   "I'm not saying I'm right — I'm saying the potatoes agree with me, and they've been here longer than your opinion.";
 
+// Guard the output contract: the gate rejects an empty, whitespace-only,
+// or over-180-character entry, so fail loudly here instead of writing one.
+if (!ENTRY.trim() || ENTRY.length > 180) {
+  throw new Error("ENTRY must be 1-180 non-blank characters");
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", ENTRY, "utf8");
